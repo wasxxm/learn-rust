@@ -9,6 +9,7 @@ const LESSONS = [
   { file: "01-variables-and-types.md", num: "01", title: "Variables and Types", part: "Foundations" },
   { file: "02-functions-and-control-flow.md", num: "02", title: "Functions and Control Flow", part: "Foundations" },
   { file: "03-ownership.md", num: "03", title: "Ownership", part: "Foundations" },
+  { file: "03a-memory-and-safety.md", num: "03a", title: "How Memory Really Works", part: "Foundations" },
   { file: "04-borrowing-and-references.md", num: "04", title: "Borrowing and References", part: "Foundations" },
   { file: "05-structs-and-methods.md", num: "05", title: "Structs and Methods", part: "Structuring Code" },
   { file: "06-enums-and-pattern-matching.md", num: "06", title: "Enums and Pattern Matching", part: "Structuring Code" },
