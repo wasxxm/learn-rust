@@ -1,4 +1,4 @@
-# Lesson 13: Closures and Iterators
+# Lesson 15: Closures and Iterators
 
 ## What you'll learn
 - What closures are and how they capture variables
@@ -110,7 +110,7 @@ fn main() {
 }
 ```
 
-This is essential when sending closures to other threads (covered in lesson 15). The thread might outlive the current scope, so borrowing is not safe. Moving ensures the closure owns its data.
+This is essential when sending closures to other threads (covered in lesson 17). The thread might outlive the current scope, so borrowing is not safe. Moving ensures the closure owns its data.
 
 ### Closures as Function Parameters and Return Values
 

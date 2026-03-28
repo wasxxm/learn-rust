@@ -1,4 +1,4 @@
-# Lesson 18: Unsafe Rust
+# Lesson 20: Unsafe Rust
 
 **What you'll learn:**
 - What unsafe actually means (and what it does NOT mean)

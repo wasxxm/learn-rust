@@ -1,4 +1,4 @@
-# Lesson 10: Generics -- Write It Once, Use It for Any Type
+# Lesson 12: Generics -- Write It Once, Use It for Any Type
 
 ## What you'll learn
 - How to write functions, structs, and enums that work with any type
@@ -127,7 +127,7 @@ Don't go overboard. If you have `Struct<A, B, C, D, E>`, you've probably over-ge
 
 ## Generic Enums -- You Already Know Them
 
-Two of the most important types in Rust are generic enums you've been using since lessons 06 and 07.
+Two of the most important types in Rust are generic enums you've been using since lessons 08 and 09.
 
 ```rust
 // Option -- "might have a value of type T"

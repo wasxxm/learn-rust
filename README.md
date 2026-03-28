@@ -1,6 +1,6 @@
 # Learn Rust from Scratch
 
-A complete 23-lesson Rust curriculum for experienced programmers. If you know Python, JavaScript, or any other language and want to learn Rust properly, start here.
+A complete 25-lesson Rust curriculum for experienced programmers. If you know Python, JavaScript, or any other language and want to learn Rust properly, start here.
 
 Every lesson includes real-world analogies, Python comparisons, runnable code examples, common mistakes, and hands-on exercises. All code examples have been compiled and tested against Rust 1.92+.
 
@@ -21,55 +21,54 @@ Every lesson includes real-world analogies, Python comparisons, runnable code ex
 | [00](00-setup-and-cargo.md) | Setup and Cargo | Install Rust, create projects, Cargo commands |
 | [01](01-variables-and-types.md) | Variables and Types | let, mut, integers, floats, tuples, arrays, shadowing |
 | [02](02-functions-and-control-flow.md) | Functions and Control Flow | Expressions vs statements, if/else, loops, match |
-| [03](03-ownership.md) | Ownership | Stack vs heap, move semantics, Clone, Copy |
-| [03a](03a-memory-and-safety.md) | How Memory Really Works | Hardware memory, exploit anatomy, why GC isn't enough |
-| [04](04-borrowing-and-references.md) | Borrowing and References | References, the borrow checker, slices |
+| [03](03-how-memory-works.md) | How Memory Works | RAM, stack, heap, pointers, where Rust types live |
+| [04](04-memory-safety.md) | Memory Safety | The 4 critical bugs, how exploits work, GC vs manual vs ownership |
+| [05](05-ownership.md) | Ownership | The three rules, move semantics, Clone, Copy |
+| [06](06-borrowing-and-references.md) | Borrowing and References | References, the borrow checker, slices |
 
 ### Part 2: Structuring Code
 
 | Lesson | Topic | What You Learn |
 |--------|-------|----------------|
-| [05](05-structs-and-methods.md) | Structs and Methods | Defining structs, impl blocks, methods, ::new |
-| [06](06-enums-and-pattern-matching.md) | Enums and Pattern Matching | Algebraic types, Option, match, if let, let else |
-| [07](07-error-handling.md) | Error Handling | panic!, Result, the ? operator, anyhow, thiserror |
-| [08](08-collections.md) | Collections | Vec, String, HashMap, ownership in collections |
-| [09](09-modules-and-crates.md) | Modules and Crates | Code organization, visibility, use, external crates |
+| [07](07-structs-and-methods.md) | Structs and Methods | Defining structs, impl blocks, methods, ::new |
+| [08](08-enums-and-pattern-matching.md) | Enums and Pattern Matching | Algebraic types, Option, match, if let, let else |
+| [09](09-error-handling.md) | Error Handling | panic!, Result, the ? operator, anyhow, thiserror |
+| [10](10-collections.md) | Collections | Vec, String, HashMap, ownership in collections |
+| [11](11-modules-and-crates.md) | Modules and Crates | Code organization, visibility, use, external crates |
 
 ### Part 3: Abstractions
 
 | Lesson | Topic | What You Learn |
 |--------|-------|----------------|
-| [10](10-generics.md) | Generics | Generic functions/structs, monomorphization, turbofish |
-| [11](11-traits.md) | Traits | Trait bounds, static vs dynamic dispatch, std traits |
-| [12](12-lifetimes.md) | Lifetimes | Annotations, elision rules, lifetimes in structs |
-| [13](13-closures-and-iterators.md) | Closures and Iterators | Fn traits, iterator chains, zero-cost abstractions |
+| [12](12-generics.md) | Generics | Generic functions/structs, monomorphization, turbofish |
+| [13](13-traits.md) | Traits | Trait bounds, static vs dynamic dispatch, std traits |
+| [14](14-lifetimes.md) | Lifetimes | Annotations, elision rules, lifetimes in structs |
+| [15](15-closures-and-iterators.md) | Closures and Iterators | Fn traits, iterator chains, zero-cost abstractions |
 
 ### Part 4: Advanced
 
 | Lesson | Topic | What You Learn |
 |--------|-------|----------------|
-| [14](14-smart-pointers.md) | Smart Pointers | Box, Rc, RefCell, Arc, Deref, Drop |
-| [15](15-concurrency.md) | Concurrency | Threads, channels, Mutex, Arc, Send/Sync |
-| [16](16-async-await.md) | Async/Await | Futures, tokio, spawn, join!, select! |
-| [17](17-strings-deep-dive.md) | Strings Deep Dive | String vs &str, UTF-8, Cow, OsString |
-| [18](18-unsafe-rust.md) | Unsafe Rust | The 5 superpowers, raw pointers, FFI |
-| [19](19-macros.md) | Macros | macro_rules!, procedural macros, derive |
+| [16](16-smart-pointers.md) | Smart Pointers | Box, Rc, RefCell, Arc, Deref, Drop |
+| [17](17-concurrency.md) | Concurrency | Threads, channels, Mutex, Arc, Send/Sync |
+| [18](18-async-await.md) | Async/Await | Futures, tokio, spawn, join!, select! |
+| [19](19-strings-deep-dive.md) | Strings Deep Dive | String vs &str, UTF-8, Cow, OsString |
+| [20](20-unsafe-rust.md) | Unsafe Rust | The 5 superpowers, raw pointers, FFI |
+| [21](21-macros.md) | Macros | macro_rules!, procedural macros, derive |
 
 ### Part 5: Practical
 
 | Lesson | Topic | What You Learn |
 |--------|-------|----------------|
-| [20](20-testing.md) | Testing | Unit tests, integration tests, doc tests |
-| [21](21-common-patterns.md) | Common Patterns | Builder, Newtype, Type State, RAII, From/Into |
-| [22](22-project-cli-tool.md) | Project: CLI Tool | Build a mini grep from scratch |
+| [22](22-testing.md) | Testing | Unit tests, integration tests, doc tests |
+| [23](23-common-patterns.md) | Common Patterns | Builder, Newtype, Type State, RAII, From/Into |
+| [24](24-project-cli-tool.md) | Project: CLI Tool | Build a mini grep from scratch |
 
 ## How to Use
 
 Start from lesson 00 and go in order. Each lesson builds on the previous ones.
 
-Lessons 03 (Ownership), 04 (Borrowing), and 12 (Lifetimes) are the hardest. Take extra time on those -- they are what make Rust unique.
-
-Run all code examples yourself. Do the exercises. Fight the compiler. That struggle is where the learning happens.
+Lessons 03-06 (Memory, Safety, Ownership, Borrowing) are the hardest stretch. Take extra time on those -- they are what make Rust unique.
 
 ### Reading in the Browser
 

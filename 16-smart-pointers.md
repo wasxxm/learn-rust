@@ -1,4 +1,4 @@
-# Lesson 14: Smart Pointers
+# Lesson 16: Smart Pointers
 
 ## What you'll learn
 - What makes a pointer "smart"
@@ -212,7 +212,7 @@ fn main() {
 }
 ```
 
-**Important: Rc is single-threaded only.** It does not use atomic operations. If you need shared ownership across threads, use `Arc<T>` (covered in lesson 15).
+**Important: Rc is single-threaded only.** It does not use atomic operations. If you need shared ownership across threads, use `Arc<T>` (covered in lesson 17).
 
 ## RefCell<T>: Interior Mutability
 
@@ -314,7 +314,7 @@ fn main() {
 }
 ```
 
-We will cover Arc in depth in lesson 15.
+We will cover Arc in depth in lesson 17.
 
 ## When to Use Which: Decision Guide
 

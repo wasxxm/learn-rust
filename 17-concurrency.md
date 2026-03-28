@@ -1,4 +1,4 @@
-# Lesson 15: Concurrency
+# Lesson 17: Concurrency
 
 ## What you'll learn
 - How Rust prevents data races at compile time

@@ -1,9 +1,6 @@
-# Lesson 03: Ownership
+# Lesson 05: Ownership
 
 ## What you'll learn
-- Why ownership exists (the problem it solves)
-- The real-world bugs that made ownership necessary
-- Stack vs heap and why it matters
 - The three rules of ownership
 - Move semantics and why Rust "takes" your values
 - Clone and Copy -- two ways to keep your values
@@ -11,63 +8,9 @@
 
 This is the most important lesson in all of Rust. Everything else builds on this. Take your time.
 
----
+Lessons 03 and 04 showed you how memory works at the hardware level, the four memory bugs that have cost the industry billions, and why neither garbage collectors nor manual management solve the problem completely. Rust's answer is ownership -- a set of rules enforced at compile time. No garbage collector. No manual free. If you break the rules, your code does not compile. You get the safety of garbage collection with the performance of manual management.
 
-## The Problem
-
-Every program needs memory. The question is: who cleans it up?
-
-**Python's approach:** A garbage collector runs in the background and frees memory when nothing references it anymore. Convenient but costs performance. You never think about it but you pay for it every time your program runs.
-
-**C's approach:** You manually allocate and free memory. Maximum control but humans make mistakes. Use-after-free, double-free, memory leaks. Entire categories of security vulnerabilities come from this.
-
-**Rust's approach:** A set of ownership rules enforced at compile time. No garbage collector. No manual free. The compiler looks at your code, verifies the rules, and inserts cleanup code automatically. If you break the rules, your code does not compile. You get the safety of garbage collection with the performance of manual management.
-
-This is Rust's big innovation. The borrow checker is the compiler component that enforces these rules.
-
-### Why This Was Invented
-
-Before Rust, you had two camps: safe languages with garbage collectors (Python, Java, Go) and fast languages with manual memory (C, C++). Nobody had found a way to get both safety and performance without compromise.
-
-Mozilla started Rust around 2010 specifically to solve this. They needed a language for building Firefox components that was as fast as C++ but would not produce the constant stream of memory-related security bugs that plagued browsers. The ownership model was the breakthrough. It shipped with Rust 1.0 in 2015 and has since influenced memory safety practices across the industry, including newer C++ guidelines (the C++ Core Guidelines) and language-level ownership features in Swift 5.9+.
-
-The practical benefit is massive. Entire categories of bugs -- use-after-free, double-free, data races, buffer overflows -- are impossible in safe Rust. Not rare. Impossible. The compiler catches them before your code runs. This is why companies like AWS, Google, Microsoft, and Cloudflare are adopting Rust for security-critical systems.
-
----
-
-## The Bugs That Made Ownership Necessary
-
-The bugs listed above are not theoretical. Microsoft reported in 2019 that 70% of their security vulnerabilities were memory safety issues. Google found the same ratio in Chrome. These bugs have enabled nation-state hacking, exposed millions of private keys (Heartbleed), and cost the industry billions.
-
-Ownership exists because garbage collectors do not solve everything (they still allow data races, add latency pauses, and cannot protect native extensions), and manual memory management fails at scale no matter how skilled the developers are (OpenSSL, the Linux kernel, and Chrome all still produce these bugs regularly).
-
-[Lesson 03a: How Memory Really Works](03a-memory-and-safety.md) is a full deep dive into this topic. It covers how your computer's memory works at the hardware level, walks through each of the four critical memory bugs with memory diagrams showing exactly what goes wrong, shows how attackers exploit them with real CVE examples, and explains why neither garbage collectors nor manual management are sufficient. Read it before continuing -- understanding the fire makes the fireproofing rules in this lesson click.
-
----
-
-## Stack vs Heap
-
-Before we get to the ownership rules, you need to understand where data lives. This matters because ownership rules behave differently for stack data vs heap data.
-
-**The stack** is like a stack of plates at a cafeteria. You put plates on top, you take plates off the top. Last in, first out. Very fast because you always know where to put the next item and where to find the latest one. But every plate must be the same size -- you need to know the size at compile time.
-
-What lives on the stack: integers, floats, booleans, chars, fixed-size arrays, tuples of stack types. All the types we have seen so far.
-
-**The heap** is like a warehouse. You go to the warehouse manager and say "I need space for this much stuff." The manager finds an empty spot, gives you a receipt (a pointer) with the address. Slower because the manager has to search for space. But the size can vary -- you can store items whose size you do not know until runtime.
-
-What lives on the heap: Strings (growable), Vectors (growable lists), anything whose size can change.
-
-```
-STACK (fast, fixed-size)          HEAP (flexible, slower)
-+-------------------+             +-------------------+
-| x: i32 = 42      |             | "hello world"     | <-- actual data
-| y: bool = true    |          +->+-------------------+
-| s: String --------+----------+
-|   ptr, len, cap   |   <-- String metadata on stack,
-+-------------------+       actual text data on heap
-```
-
-A `String` in Rust stores three things on the stack: a pointer to the heap data, the length, and the capacity. The actual text content lives on the heap.
+The borrow checker is the compiler component that enforces these rules. As a quick reminder from Lesson 03: simple fixed-size types (integers, booleans, floats) live on the stack. Growable types like `String` and `Vec` store their metadata on the stack and their actual data on the heap. Ownership rules matter most for heap data because someone has to free it.
 
 ---
 

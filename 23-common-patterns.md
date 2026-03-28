@@ -1,4 +1,4 @@
-# Lesson 21: Common Patterns
+# Lesson 23: Common Patterns
 
 **What you'll learn:**
 
@@ -356,7 +356,7 @@ Implement `Display` for user-facing output. Derive `Debug` on almost everything 
 
 ## Error Handling Patterns
 
-Combine everything above: an error enum with `Display`, `From` conversions, and the `?` operator. You saw error handling in Lesson 07. Here is the idiomatic pattern using the traits from this lesson.
+Combine everything above: an error enum with `Display`, `From` conversions, and the `?` operator. You saw error handling in Lesson 09. Here is the idiomatic pattern using the traits from this lesson.
 
 ```rust
 use std::{fmt, io, num::ParseIntError};

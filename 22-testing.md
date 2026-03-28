@@ -1,4 +1,4 @@
-# Lesson 20: Testing
+# Lesson 22: Testing
 
 **What you'll learn:**
 - How Rust's built-in testing framework works (no external tools required)

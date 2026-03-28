@@ -1,4 +1,4 @@
-# Lesson 05: Structs and Methods
+# Lesson 07: Structs and Methods
 
 ## What you'll learn
 - Defining and creating structs (Rust's version of classes, minus inheritance)
@@ -46,7 +46,7 @@ fn main() {
 }
 ```
 
-You must fill in every field. Rust does not have `None` as a default. If a field might be absent, you use `Option<T>` (covered in Lesson 06).
+You must fill in every field. Rust does not have `None` as a default. If a field might be absent, you use `Option<T>` (covered in Lesson 08).
 
 ### Mutability
 

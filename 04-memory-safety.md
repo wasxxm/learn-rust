@@ -1,71 +1,23 @@
-# Lesson 03a: How Memory Really Works (And How It Goes Wrong)
+# Lesson 04: Memory Safety -- The Bugs That Ownership Prevents
 
 ## What you'll learn
-- How your computer's memory actually works at the hardware level
-- What the stack and heap look like in real programs
 - The four memory bugs that have cost the industry billions of dollars
 - How attackers exploit these bugs to take over systems
-- Why garbage collectors and manual memory are both flawed
+- Why garbage collectors are not a complete solution
+- Why manual memory management fails at scale
 - How Rust's ownership model eliminates all of this
 
-This lesson is a deep dive into the "why" behind ownership. Lesson 03 gave you the rules. This lesson shows you the fire that those rules were built to prevent.
+Lesson 03 showed you how memory works. This lesson shows you how it goes wrong -- and why Rust was built to prevent it.
 
 ---
 
-## How Memory Actually Works at the Hardware Level
+## The Scale of the Problem
 
-Your computer has RAM. Think of it as a giant array of bytes, numbered from 0 to however many gigabytes you have. Address 0, address 1, address 2, all the way up to billions.
-
-When your program runs, the operating system gives it a chunk of this memory. That chunk is divided into regions, and two of them matter for this discussion.
-
-### The Stack: A Scratch Pad With Strict Rules
-
-The stack is a region of memory that grows and shrinks automatically as functions are called and return. Every time you call a function, a new "stack frame" is pushed on top. When the function returns, its frame is popped off.
-
-Think of it like a stack of sticky notes on your desk. Each function call adds a note on top. When the function finishes, you peel off the top note and throw it away.
-
-```
-MEMORY ADDRESS    CONTENT
------------       -------
-0x7fff0040        main's variables      <-- bottom of stack
-0x7fff0030        calculate's variables <-- called by main
-0x7fff0020        helper's variables    <-- called by calculate (TOP)
-```
-
-When `helper` returns, its memory is gone. When `calculate` returns, its memory is gone too. This cleanup is automatic and instant -- just move the stack pointer back.
-
-Here is the key limitation: every item on the stack must have a known, fixed size. The CPU needs to know exactly how many bytes to reserve for each frame. An `i32` is always 4 bytes. A `bool` is always 1 byte. A `[i32; 10]` is always 40 bytes. The compiler calculates this at compile time.
-
-What if you do not know the size until runtime? That is where the heap comes in.
-
-### The Heap: A Warehouse You Manage Yourself
-
-The heap is a big pool of memory. When you need space for something whose size is not known at compile time -- a user's input string, a list that grows, a file's contents -- you ask the allocator for a chunk of heap memory.
-
-The allocator finds a free block big enough, marks it as "in use," and gives you a pointer (the memory address of that block). You use the data through that pointer. When you are done, you must tell the allocator to mark that block as "free" again.
-
-```
-HEAP MEMORY:
-+--------+--------+--------+--------+--------+
-| "hello | FREE   | [1,2,3 | FREE   | "world |
-| world" |        | ,4,5]  |        | !"     |
-+--------+--------+--------+--------+--------+
-   ^                  ^                  ^
-   |                  |                  |
-   ptr_a             ptr_b             ptr_c   (pointers on the stack)
-```
-
-The pointers themselves (ptr_a, ptr_b, ptr_c) live on the stack. They are just numbers -- memory addresses. Fixed size (8 bytes on a 64-bit system). The actual data they point to lives on the heap.
-
-This setup works but it creates a fundamental question: who is responsible for telling the allocator to free the memory? Get this wrong and you have a bug. Get it very wrong and you have a security vulnerability.
+These are not theoretical. Microsoft reported in 2019 that 70% of their security vulnerabilities over the past 12 years were memory safety issues. Google found the same ratio in Chrome. These bugs have caused billions of dollars in damage, enabled nation-state hacking, and compromised millions of systems.
 
 ---
 
-## The Four Memory Bugs That Broke the Internet
-
-These are not theoretical. These bugs have caused billions of dollars in damage, enabled nation-state hacking, and compromised millions of systems. Microsoft reported in 2019 that 70% of their security vulnerabilities over the past 12 years were memory safety issues. Google found the same ratio in Chrome. These are the specific bugs responsible.
-
-### Bug 1: Use-After-Free
+## Bug 1: Use-After-Free
 
 You free a block of memory, then keep using the pointer that still points to it.
 
@@ -108,11 +60,13 @@ This is the most exploited memory bug in history. Attackers craft inputs that tr
 
 **How Rust prevents it:** After a move, the original variable is dead. The compiler will not let you use it. There is no way to have a dangling pointer to freed memory because the compiler tracks ownership and refuses to compile code that would create one.
 
-### Bug 2: Double Free
+---
+
+## Bug 2: Double Free
 
 You free the same memory twice. The allocator gets confused because it thinks the block was freed, then freed again. This corrupts the allocator's internal bookkeeping.
 
-Imagine returning the same library book twice. The librarian marks the slot as empty, puts another book there, then you "return" the ghost book again. Now the librarian thinks that slot is empty when it is actually occupied. The next person who asks for a book gets one that someone else is still reading.
+Imagine returning the same library book twice. The librarian marks the slot as empty, puts another book there, then you "return" the ghost book again. Now the librarian thinks that slot is empty when it is actually occupied.
 
 ```c
 // C code
@@ -139,7 +93,9 @@ Attackers exploit this by carefully controlling what gets allocated after the do
 
 **How Rust prevents it:** Only one owner at a time. When the owner goes out of scope, drop runs exactly once. You cannot free something twice because after the first drop, no variable owns it. There is nothing left to drop.
 
-### Bug 3: Buffer Overflow
+---
+
+## Bug 3: Buffer Overflow
 
 You write past the end of an allocated block, overwriting whatever memory comes next. This is the oldest and most famous memory bug. The Morris Worm in 1988 used buffer overflows. They are still being discovered in 2025.
 
@@ -170,11 +126,13 @@ Modern systems have mitigations (stack canaries, ASLR, DEP/NX), but attackers ke
 
 **How Rust prevents it:** Array and vector access is bounds-checked at runtime. `v[10]` on a 5-element vector panics immediately instead of silently corrupting memory. The program crashes cleanly rather than being taken over. For performance-critical code, you can use `.get_unchecked()` in unsafe blocks, but you have to explicitly opt in.
 
-### Bug 4: Data Races
+---
+
+## Bug 4: Data Races
 
 Two threads access the same memory at the same time, and at least one of them is writing. The result depends on which thread runs first -- it is nondeterministic. Your program might work correctly 999 times and corrupt data on the 1000th run.
 
-Imagine two people editing the same Google Doc with no conflict resolution. One person types "yes" while the other types "no" in the same spot. The result might be "yno" or "nes" or something else entirely. You get garbage.
+Imagine two people editing the same document with no conflict resolution. One person types "yes" while the other types "no" in the same spot. The result might be "yno" or "nes" or something else entirely.
 
 ```c
 // C code -- data race
@@ -227,15 +185,15 @@ The problem is humans. In a million-line codebase maintained by hundreds of deve
 
 This is not a skill issue. The best C programmers in the world, working on the most scrutinized codebases (Linux kernel, OpenSSL, Chrome), still produce these bugs regularly. OpenSSL's Heartbleed bug in 2014 was a buffer over-read in code reviewed by many experienced developers. It exposed private keys for millions of servers.
 
-The industry tried to fix this with tools: static analyzers, sanitizers (AddressSanitizer, Valgrind), fuzzing, code review. These help but they catch bugs after they are written. They are not complete -- they miss things. They slow down development. And they cannot prove absence of bugs, only presence.
+The industry tried to fix this with tools: static analyzers, sanitizers (AddressSanitizer, Valgrind), fuzzing, code review. These help but they catch bugs after they are written. They are not complete -- they miss things. And they cannot prove absence of bugs, only presence.
 
-Rust's ownership model is different because it prevents these bugs from being written in the first place. The compiler is not a tool you run after the fact. It is a gate that your code must pass through before it can ever run. If your code has a memory bug, it does not compile. Period.
+Rust's ownership model prevents these bugs from being written in the first place. The compiler is not a tool you run after the fact. It is a gate that your code must pass through before it can ever run.
 
 ---
 
-## The Ownership Solution in Context
+## The Full Picture
 
-Here is the full picture, all three approaches side by side.
+Here is all three approaches side by side.
 
 ```
               Manual (C)          GC (Python/Java)        Ownership (Rust)
@@ -277,7 +235,7 @@ The struggle you feel learning ownership is the compiler teaching you to think a
 
 **Exercise 2:** Write a Python program that creates a list, deletes it with `del`, then tries to use it. What happens? Now think about what would happen in C. What would happen in Rust? Explain the difference.
 
-**Exercise 3:** Explain why a garbage collector cannot prevent data races. Give an example of two threads accessing a shared Python list simultaneously and producing an incorrect result. (Hint: Python's GIL actually prevents this specific case -- explain why, and explain why other GC languages like Java do not have this protection.)
+**Exercise 3:** Explain why a garbage collector cannot prevent data races. Give an example of two threads accessing a shared list simultaneously and producing an incorrect result. (Hint: Python's GIL actually prevents this for Python threads -- explain why, and explain why other GC languages like Java do not have this protection.)
 
 **Exercise 4:** A C program has a function that allocates a buffer of 256 bytes, reads user input into it using `gets()`, and returns. Explain step by step how an attacker could use this to execute arbitrary code. Then explain which specific Rust feature prevents this attack.
 

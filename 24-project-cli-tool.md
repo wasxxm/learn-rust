@@ -1,4 +1,4 @@
-# Lesson 22: Project -- Build a CLI Tool
+# Lesson 24: Project -- Build a CLI Tool
 
 **What you'll learn:**
 - How to build a real command-line tool from scratch

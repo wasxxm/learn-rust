@@ -1,4 +1,4 @@
-# Lesson 07: Error Handling
+# Lesson 09: Error Handling
 
 ## What you'll learn
 - Rust has no exceptions. Errors are values you must deal with.

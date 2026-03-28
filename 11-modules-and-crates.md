@@ -1,4 +1,4 @@
-# Lesson 09: Modules and Crates -- Organizing Your Code
+# Lesson 11: Modules and Crates -- Organizing Your Code
 
 ## What you'll learn
 - How Rust organizes code into modules, crates, and packages

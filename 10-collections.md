@@ -1,4 +1,4 @@
-# Lesson 08: Collections - Vec, String, and HashMap
+# Lesson 10: Collections - Vec, String, and HashMap
 
 ## What you'll learn
 - How to use Vec, String, and HashMap -- the three collections you'll reach for constantly

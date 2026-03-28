@@ -1,4 +1,4 @@
-# Lesson 04: Borrowing and References
+# Lesson 06: Borrowing and References
 
 ## What you'll learn
 - Why ownership alone is too strict and how borrowing fixes it
@@ -12,7 +12,7 @@
 
 ## The Problem: Ownership Is Too Strict
 
-In Lesson 03 you learned that passing a value to a function moves it. The caller loses access. That works but it is annoying.
+In Lesson 05 you learned that passing a value to a function moves it. The caller loses access. That works but it is annoying.
 
 ```rust
 fn print_length(s: String) {
@@ -339,7 +339,7 @@ fn main() {
 
 ## Exercises
 
-**Exercise 1:** Write a function `first_half(s: &str) -> &str` that returns the first half of a string slice (by byte length). Test it with a few ASCII strings. (Note: this exercise foreshadows Lesson 12 on lifetimes. If the compiler asks for a lifetime annotation, try adding `'a` -- but it is okay if you cannot solve it fully yet. The goal is to see the compiler error and know it exists.)
+**Exercise 1:** Write a function `first_half(s: &str) -> &str` that returns the first half of a string slice (by byte length). Test it with a few ASCII strings. (Note: this exercise foreshadows Lesson 14 on lifetimes. If the compiler asks for a lifetime annotation, try adding `'a` -- but it is okay if you cannot solve it fully yet. The goal is to see the compiler error and know it exists.)
 
 **Exercise 2:** Write a function `count_words(s: &str) -> usize` that counts the number of words in a string (split by spaces). Do not take ownership of the string.
 

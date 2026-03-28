@@ -1,4 +1,4 @@
-# Lesson 06: Enums and Pattern Matching
+# Lesson 08: Enums and Pattern Matching
 
 ## What you'll learn
 - Enums in Rust are NOT like enums in Python or C -- they are way more powerful

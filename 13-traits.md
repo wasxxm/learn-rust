@@ -1,4 +1,4 @@
-# Lesson 11: Traits -- Defining Shared Behavior
+# Lesson 13: Traits -- Defining Shared Behavior
 
 ## What you'll learn
 - How to define and implement traits

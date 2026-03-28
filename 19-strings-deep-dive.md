@@ -1,4 +1,4 @@
-# Lesson 17: Strings Deep Dive
+# Lesson 19: Strings Deep Dive
 
 **What you'll learn:**
 - Why Rust has multiple string types and when to use each one
