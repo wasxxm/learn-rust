@@ -2,6 +2,7 @@
 
 ## What you'll learn
 - Why ownership exists (the problem it solves)
+- The real-world bugs that made ownership necessary
 - Stack vs heap and why it matters
 - The three rules of ownership
 - Move semantics and why Rust "takes" your values
@@ -32,13 +33,21 @@ Mozilla started Rust around 2010 specifically to solve this. They needed a langu
 
 The practical benefit is massive. Entire categories of bugs -- use-after-free, double-free, data races, buffer overflows -- are impossible in safe Rust. Not rare. Impossible. The compiler catches them before your code runs. This is why companies like AWS, Google, Microsoft, and Cloudflare are adopting Rust for security-critical systems.
 
-For a deep dive into how these memory bugs actually work at the hardware level, how attackers exploit them, and why garbage collectors are not a complete solution, see [Lesson 03a: How Memory Really Works](03a-memory-and-safety.md). It is optional but highly recommended -- understanding the fire makes the fireproofing rules click.
+---
+
+## The Bugs That Made Ownership Necessary
+
+The bugs listed above are not theoretical. Microsoft reported in 2019 that 70% of their security vulnerabilities were memory safety issues. Google found the same ratio in Chrome. These bugs have enabled nation-state hacking, exposed millions of private keys (Heartbleed), and cost the industry billions.
+
+Ownership exists because garbage collectors do not solve everything (they still allow data races, add latency pauses, and cannot protect native extensions), and manual memory management fails at scale no matter how skilled the developers are (OpenSSL, the Linux kernel, and Chrome all still produce these bugs regularly).
+
+[Lesson 03a: How Memory Really Works](03a-memory-and-safety.md) is a full deep dive into this topic. It covers how your computer's memory works at the hardware level, walks through each of the four critical memory bugs with memory diagrams showing exactly what goes wrong, shows how attackers exploit them with real CVE examples, and explains why neither garbage collectors nor manual management are sufficient. Read it before continuing -- understanding the fire makes the fireproofing rules in this lesson click.
 
 ---
 
 ## Stack vs Heap
 
-Before we get to ownership, you need to understand where data lives. This matters because ownership rules behave differently for stack data vs heap data.
+Before we get to the ownership rules, you need to understand where data lives. This matters because ownership rules behave differently for stack data vs heap data.
 
 **The stack** is like a stack of plates at a cafeteria. You put plates on top, you take plates off the top. Last in, first out. Very fast because you always know where to put the next item and where to find the latest one. But every plate must be the same size -- you need to know the size at compile time.
 
