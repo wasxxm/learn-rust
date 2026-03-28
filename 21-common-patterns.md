@@ -252,7 +252,7 @@ fn main() {
 }
 ```
 
-**Coming from Python:** Similar to how Python calls `__str__` automatically. Rust's Deref is more explicit and type-safe, but the idea is the same.
+**Coming from Python:** There is no direct equivalent in Python. Deref coercion is how Rust avoids forcing you to write `&*s` everywhere -- it automatically unwraps pointer types so `&String` becomes `&str` without explicit conversion.
 
 Write functions that take `&str` instead of `&String`, and `&[T]` instead of `&Vec<T>`. Your functions become more flexible.
 
@@ -302,7 +302,7 @@ fn main() {
 ```rust
 use std::borrow::Cow;
 
-fn maybe_uppercase(s: &str, shout: bool) -> Cow<str> {
+fn maybe_uppercase(s: &str, shout: bool) -> Cow<'_, str> {
     if shout {
         Cow::Owned(s.to_uppercase())  // Allocates a new String
     } else {
@@ -346,7 +346,7 @@ impl fmt::Display for Point {
 fn main() {
     let p = Point { x: 3.0, y: 4.0 };
     println!("Debug:   {:?}", p);   // Point { x: 3.0, y: 4.0 }
-    println!("Display: {}", p);     // (3.0, 4.0)
+    println!("Display: {}", p);     // (3, 4)
 }
 ```
 
@@ -383,6 +383,8 @@ impl From<io::Error> for AppError {
 impl From<ParseIntError> for AppError {
     fn from(e: ParseIntError) -> Self { AppError::Parse(e) }
 }
+
+impl std::error::Error for AppError {}
 
 fn read_and_parse(path: &str) -> Result<i32, AppError> {
     let content = std::fs::read_to_string(path)?;  // auto-converts via From

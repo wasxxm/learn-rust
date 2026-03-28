@@ -1,6 +1,6 @@
 # Lesson 05: Structs and Methods
 
-**What you'll learn:**
+## What you'll learn
 - Defining and creating structs (Rust's version of classes, minus inheritance)
 - Tuple structs and unit structs
 - Adding methods with impl blocks
@@ -207,7 +207,7 @@ impl Rectangle {
 fn main() {
     let mut rect = Rectangle { width: 10.0, height: 5.0 };
     rect.double_width();
-    println!("New width: {}", rect.width); // 20.0
+    println!("New width: {}", rect.width); // 20
 }
 ```
 

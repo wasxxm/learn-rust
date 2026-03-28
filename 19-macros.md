@@ -349,11 +349,11 @@ If your macro is more than 20-30 lines, consider whether a function, trait, or c
 ```rust
 macro_rules! bad_list {
     // Forgot the comma separator
-    ( $( $x:expr )* ) => { ... };  // Matches "1 2 3" but not "1, 2, 3"
+    ( $( $x:expr )* ) => { /* body */ };  // Matches "1 2 3" but not "1, 2, 3"
 }
 
 macro_rules! good_list {
-    ( $( $x:expr ),* ) => { ... }; // Matches "1, 2, 3"
+    ( $( $x:expr ),* ) => { /* body */ }; // Matches "1, 2, 3"
 }
 ```
 

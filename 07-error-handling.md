@@ -1,6 +1,6 @@
 # Lesson 07: Error Handling
 
-**What you'll learn:**
+## What you'll learn
 - Rust has no exceptions. Errors are values you must deal with.
 - panic! for unrecoverable errors
 - Result<T, E> for recoverable errors
@@ -37,7 +37,8 @@ fn main() {
 
 Output:
 ```
-thread 'main' panicked at 'something went terribly wrong', src/main.rs:2:5
+thread 'main' panicked at src/main.rs:2:5:
+something went terribly wrong
 ```
 
 ### When Does Rust panic Implicitly?
@@ -200,6 +201,27 @@ fn read_first_line(path: &str) -> Result<String, io::Error> {
 Each `?` is a potential early return. The happy path reads top to bottom with no nesting. The error path is handled automatically.
 
 **Coming from Python:** This is like if every function call had an invisible `try/except` that re-raised the exception. Except it is explicit, type-checked, and zero-cost at runtime.
+
+### ? Works with Option Too
+
+The `?` operator also works with `Option`. If the value is `None`, it returns `None` from the function immediately.
+
+```rust
+fn first_even(numbers: &[i32]) -> Option<i32> {
+    let first = numbers.first()?;  // returns None if slice is empty
+    if first % 2 == 0 {
+        Some(*first)
+    } else {
+        None
+    }
+}
+
+fn main() {
+    println!("{:?}", first_even(&[2, 3, 4]));  // Some(2)
+    println!("{:?}", first_even(&[]));          // None
+    println!("{:?}", first_even(&[3, 4, 5]));   // None
+}
+```
 
 ### Important Rule
 

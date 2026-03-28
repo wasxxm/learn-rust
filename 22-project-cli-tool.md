@@ -230,8 +230,9 @@ minigrep/
     poem.txt
 ```
 
+`test_data/poem.txt`:
+
 ```text
-# test_data/poem.txt
 I'm nobody! Who are you?
 Are you nobody, too?
 Then there's a pair of us - don't tell!
@@ -253,7 +254,7 @@ fn find_lines_in_poem() {
         .expect("Should be able to read test file");
 
     let results = search("body", &contents);
-    assert_eq!(results.len(), 2);  // "nobody" and "somebody"
+    assert_eq!(results.len(), 3);  // "nobody" (twice) and "somebody"
 }
 
 #[test]

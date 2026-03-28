@@ -124,6 +124,18 @@ fn main() {
 
 Notice the underscores in `9_000_000_000`. Rust lets you use underscores in number literals for readability, like commas in everyday numbers.
 
+You can also suffix the type directly on the literal instead of annotating the variable:
+
+```rust
+fn main() {
+    let a = 42u8;        // u8, no type annotation needed
+    let b = 3.14f32;     // f32 instead of the default f64
+    let c = 100_000i64;  // i64 with underscores for readability
+}
+```
+
+This is useful when the compiler cannot infer the type from context.
+
 ---
 
 ## Scalar types: floats, bools, chars
@@ -299,12 +311,16 @@ fn main() {
 
 Fix: `let mut count = 0;`
 
-**Integer overflow.** In debug mode, Rust panics on overflow. In release mode, it wraps around silently.
+**Integer overflow.** In debug mode, Rust panics on overflow. In release mode, it wraps around silently. If the compiler can see the overflow at compile time (e.g., `255u8 + 1`), it rejects the code outright. When it happens at runtime through a function call, it panics in debug and wraps in release.
 
 ```rust
+fn add_one(x: u8) -> u8 {
+    x + 1 // panics in debug if x is 255, wraps to 0 in release
+}
+
 fn main() {
-    let x: u8 = 255;
-    let y = x + 1; // PANIC in debug, wraps to 0 in release
+    println!("{}", add_one(200)); // fine: 201
+    // println!("{}", add_one(255)); // PANIC in debug, 0 in release
 }
 ```
 
@@ -338,6 +354,7 @@ fn main() {
 **Exercise 4:** Demonstrate shadowing by creating a variable `value` as a string `"42"`, then shadow it by parsing it into an integer. Print both. (Hint: `"42".parse::<i32>().unwrap()`)
 
 **Exercise 5:** What is wrong with this code? Fix it without using `mut`:
+
 ```rust
 fn main() {
     let x: i32 = 5;
@@ -345,3 +362,5 @@ fn main() {
     println!("{}", x);
 }
 ```
+
+(Hint: Rust does not automatically convert between numeric types. Use the `as` keyword to cast explicitly.)

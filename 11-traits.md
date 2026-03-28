@@ -210,7 +210,7 @@ These come up constantly. Here's a quick reference.
 
 `Partial` vs full: `f64` is `PartialEq` but not `Eq` because NaN != NaN. If your type has no such weirdness, derive both.
 
-Implement `From<X>` and you get `Into<X>` for free:
+Implement `From<A> for B` and you get `Into<B> for A` for free. The direction matters -- `From` describes how to create your type, `Into` lets the source type convert itself:
 
 ```rust
 struct Score(u32);
@@ -234,7 +234,7 @@ impl fmt::Display for Point {
         write!(f, "({}, {})", self.x, self.y)
     }
 }
-// println!("{}", point); -> (1.0, 2.0)
+// println!("{}", point); -> (1, 2)
 ```
 
 ---

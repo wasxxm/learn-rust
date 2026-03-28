@@ -279,7 +279,7 @@ fn main() {
 ```rust
 use std::borrow::Cow;
 
-fn maybe_modify(input: &str) -> Cow<str> {
+fn maybe_modify(input: &str) -> Cow<'_, str> {
     if input.contains("bad") {
         // Need to modify: allocates a new String
         Cow::Owned(input.replace("bad", "good"))
@@ -356,4 +356,4 @@ println!("chars: {}", s.chars().count()); // 5 Unicode scalars
 
 **Exercise 4:** Write a function `fn csv_to_records(csv: &str) -> Vec<Vec<String>>` that parses a CSV string (newline-separated rows, comma-separated columns) into a vector of records. Handle the case where fields might have leading/trailing whitespace.
 
-**Exercise 5:** Write a function that takes a `&str` and returns a `Cow<str>`. If the string contains any uppercase letters, return a new lowercase version (Owned). If it's already all lowercase, return the original borrow (Borrowed). Verify that no allocation happens for already-lowercase strings.
+**Exercise 5:** Write a function that takes a `&str` and returns a `Cow<'_, str>`. If the string contains any uppercase letters, return a new lowercase version (Owned). If it's already all lowercase, return the original borrow (Borrowed). Verify that no allocation happens for already-lowercase strings.

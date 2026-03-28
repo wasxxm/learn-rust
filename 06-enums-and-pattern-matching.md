@@ -1,11 +1,11 @@
 # Lesson 06: Enums and Pattern Matching
 
-**What you'll learn:**
+## What you'll learn
 - Enums in Rust are NOT like enums in Python or C -- they are way more powerful
 - Enums with data attached to each variant
 - Option<T>: Rust's replacement for null
 - match expressions and exhaustive pattern matching
-- if let and while let for concise single-pattern checks
+- if let, while let, and let else for concise pattern checks
 - Patterns, destructuring, guards
 
 ---
@@ -350,6 +350,25 @@ fn main() {
     // prints 5, 4, 3, 2, 1 (pop returns None when empty, loop ends)
 }
 ```
+
+---
+
+## let else: Early Return on Mismatch
+
+Sometimes you want to extract a value from a pattern and bail out if it does not match. `let else` does exactly that. The else branch must diverge -- meaning it must `return`, `break`, `continue`, or `panic!`.
+
+```rust
+fn process(value: Option<i32>) -> i32 {
+    let Some(n) = value else {
+        println!("No value provided");
+        return -1;
+    };
+    // n is now in scope here, no nesting needed
+    n * 2
+}
+```
+
+Coming from Python, this replaces the pattern `if x is None: return`. It keeps your code flat instead of nesting inside `if let` blocks.
 
 ---
 

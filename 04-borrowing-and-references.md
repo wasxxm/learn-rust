@@ -1,6 +1,6 @@
 # Lesson 04: Borrowing and References
 
-**What you'll learn:**
+## What you'll learn
 - Why ownership alone is too strict and how borrowing fixes it
 - Immutable references (&T) and mutable references (&mut T)
 - The one big rule of borrowing
@@ -92,7 +92,7 @@ fn add_greeting(s: &mut String) {
 fn main() {
     let mut name = String::from("Alice");  // must be mut
     add_greeting(&mut name);               // lend as mutable
-    println!("{}", name);                  // "Waseem, welcome!"
+    println!("{}", name);                  // "Alice, welcome!"
 }
 ```
 
@@ -339,7 +339,7 @@ fn main() {
 
 ## Exercises
 
-**Exercise 1:** Write a function `longest` that takes two `&str` parameters and returns the longer one. If they are the same length, return the first. (Hint: you will need a lifetime annotation `'a`. Try without it first and read the compiler error.)
+**Exercise 1:** Write a function `first_half(s: &str) -> &str` that returns the first half of a string slice (by byte length). Test it with a few ASCII strings. (Note: this exercise foreshadows Lesson 12 on lifetimes. If the compiler asks for a lifetime annotation, try adding `'a` -- but it is okay if you cannot solve it fully yet. The goal is to see the compiler error and know it exists.)
 
 **Exercise 2:** Write a function `count_words(s: &str) -> usize` that counts the number of words in a string (split by spaces). Do not take ownership of the string.
 

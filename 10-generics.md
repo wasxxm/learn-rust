@@ -127,7 +127,7 @@ Don't go overboard. If you have `Struct<A, B, C, D, E>`, you've probably over-ge
 
 ## Generic Enums -- You Already Know Them
 
-Two of the most important types in Rust are generic enums you've been using since lesson 06.
+Two of the most important types in Rust are generic enums you've been using since lessons 06 and 07.
 
 ```rust
 // Option -- "might have a value of type T"
@@ -227,7 +227,7 @@ impl Wrapper<f64> {
 
 fn main() {
     let w = Wrapper::new(3.14);
-    println!("{}", w.round()); // 3.0
+    println!("{}", w.round()); // 3
 
     let w2 = Wrapper::new(42);
     // w2.round(); // ERROR! round() only exists for Wrapper<f64>

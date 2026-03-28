@@ -131,14 +131,14 @@ Tests can also return `Result`. This lets you use `?` instead of unwrapping ever
 
 ```rust
 #[test]
-fn test_parsing() -> Result<(), String> {
-    let value: i32 = "42".parse().map_err(|e| format!("{}", e))?;
+fn test_parsing() -> Result<(), Box<dyn std::error::Error>> {
+    let value: i32 = "42".parse()?;
     assert_eq!(value, 42);
     Ok(())
 }
 ```
 
-If the function returns `Err`, the test fails. Clean and readable when you have lots of fallible operations.
+If the function returns `Err`, the test fails. Using `Box<dyn Error>` as the error type lets you use `?` with any error type without manual conversion. This is the most common pattern for Result-based tests.
 
 ---
 

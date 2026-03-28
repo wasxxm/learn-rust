@@ -153,7 +153,7 @@ Coming from Python, this is your `pyproject.toml` or `setup.py` + `requirements.
 - `[package]` -- metadata about your project
 - `name` -- your project name
 - `version` -- follows semver (major.minor.patch)
-- `edition` -- which Rust edition to use (2021 is current, like Python 3 vs Python 2)
+- `edition` -- which Rust edition to use (2021 is current, 2024 is the newest). Editions are mostly backwards-compatible -- crates using different editions can depend on each other without issue. The edition controls which syntax features are available in your code, not whether libraries are compatible
 - `[dependencies]` -- where you list external crates (Rust's word for packages/libraries)
 
 Adding a dependency looks like:

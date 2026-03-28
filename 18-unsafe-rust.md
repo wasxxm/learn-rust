@@ -133,7 +133,7 @@ fn main() {
 
 This is unsafe because if two threads call `increment()` at the same time, you get a data race. The compiler can't prove that won't happen, so it makes you acknowledge the risk.
 
-**In practice:** prefer `AtomicU32` or `Mutex<u32>` over mutable statics. They are safe and handle concurrency correctly.
+**In practice:** prefer `AtomicU32` or `Mutex<u32>` over mutable statics. They are safe and handle concurrency correctly. Note: as of Rust edition 2024, `static mut` generates a compiler error. Use `std::sync::Mutex`, `AtomicU32`, or `std::sync::OnceLock` instead. The example above works on edition 2021 and is shown to explain the concept.
 
 ## Superpower 4: Unsafe Traits
 
@@ -197,7 +197,7 @@ extern "C" {
 fn main() {
     unsafe {
         println!("abs(-5) = {}", abs(-5));        // 5
-        println!("sqrt(9.0) = {}", sqrt(9.0));    // 3.0
+        println!("sqrt(9.0) = {}", sqrt(9.0));    // 3
     }
 }
 ```

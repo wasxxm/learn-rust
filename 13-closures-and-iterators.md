@@ -227,7 +227,7 @@ fn main() {
 
     // take, skip, chain, flatten
     let first_three: Vec<&i32> = v.iter().take(3).collect();  // [1, 2, 3]
-    let skip_three: Vec<&i32> = v.iter().skip(7).collect();   // [8, 9, 10]
+    let skip_seven: Vec<&i32> = v.iter().skip(7).collect();   // [8, 9, 10]
     let chained: Vec<i32> = vec![1, 2].into_iter().chain(vec![3, 4]).collect();
     let flat: Vec<i32> = vec![vec![1, 2], vec![3]].into_iter().flatten().collect();
 }

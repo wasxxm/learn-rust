@@ -106,10 +106,10 @@ fn main() {
     {
         let string2 = String::from("xyz");
         result = longest(string1.as_str(), string2.as_str());
-        println!("Longest: {}", result); // This works fine
     }
-    // println!("Longest: {}", result); // ERROR if uncommented
-    // string2 is dropped, so result might be dangling
+    // println!("Longest: {}", result); // ERROR! string2 is dropped
+    // The lifetime 'a is the overlap of both inputs.
+    // That overlap ends when string2 is dropped.
 }
 ```
 
@@ -119,19 +119,18 @@ This is not the compiler being annoying. It is saving you from a use-after-free 
 
 ## Now It Works
 
+Move the `println!` inside the block where both strings are alive and everything compiles.
+
 ```rust
 fn main() {
     let string1 = String::from("long string");
-    let result;
     {
         let string2 = String::from("xyz");
-        result = longest(string1.as_str(), string2.as_str());
+        let result = longest(string1.as_str(), string2.as_str());
         println!("Longest: {}", result); // Fine - both strings alive
     }
 }
 ```
-
-Move the `println!` inside the block where both strings are alive and everything compiles.
 
 ## Lifetime Elision Rules
 

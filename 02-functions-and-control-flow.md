@@ -397,8 +397,8 @@ Both branches must return the same type.
 
 **Exercise 1:** Write a function `is_even(n: i32) -> bool` that returns true if n is even. Use it in main to test a few numbers. Do NOT use the `return` keyword -- use the implicit return.
 
-**Exercise 2:** Write a function `fizzbuzz(n: i32) -> String` that returns "Fizz" for multiples of 3, "Buzz" for multiples of 5, "FizzBuzz" for multiples of both, and the number as a string otherwise. Use `match` or if/else expressions. Call it in a for loop from 1 to 30.
-(Hint: `n.to_string()` converts a number to a String.)
+**Exercise 2:** Write a function `fizzbuzz(n: i32) -> String` that returns "Fizz" for multiples of 3, "Buzz" for multiples of 5, "FizzBuzz" for multiples of both, and the number as a string otherwise. Call it in a for loop from 1 to 30.
+(Hint: `n.to_string()` converts a number to a String. For match, try matching on a tuple: `match (n % 3 == 0, n % 5 == 0)`. Or use if/else chains.)
 
 **Exercise 3:** Write a `loop` that starts at 1, doubles each iteration, and breaks when the value exceeds 1000. Return the final value from the loop using `break value` and print it.
 

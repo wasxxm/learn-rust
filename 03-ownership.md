@@ -28,7 +28,7 @@ This is Rust's big innovation. The borrow checker is the compiler component that
 
 Before Rust, you had two camps: safe languages with garbage collectors (Python, Java, Go) and fast languages with manual memory (C, C++). Nobody had found a way to get both safety and performance without compromise.
 
-Mozilla started Rust around 2010 specifically to solve this. They needed a language for building Firefox components that was as fast as C++ but would not produce the constant stream of memory-related security bugs that plagued browsers. The ownership model was the breakthrough. It shipped with Rust 1.0 in 2015 and has since influenced languages like Swift (which uses a similar automatic reference counting model) and even newer C++ best practices.
+Mozilla started Rust around 2010 specifically to solve this. They needed a language for building Firefox components that was as fast as C++ but would not produce the constant stream of memory-related security bugs that plagued browsers. The ownership model was the breakthrough. It shipped with Rust 1.0 in 2015 and has since influenced memory safety practices across the industry, including newer C++ guidelines (the C++ Core Guidelines) and language-level ownership features in Swift 5.9+.
 
 The practical benefit is massive. Entire categories of bugs -- use-after-free, double-free, data races, buffer overflows -- are impossible in safe Rust. Not rare. Impossible. The compiler catches them before your code runs. This is why companies like AWS, Google, Microsoft, and Cloudflare are adopting Rust for security-critical systems.
 
@@ -104,7 +104,7 @@ fn main() {
     let s1 = String::from("hello");
     let s2 = s1; // s1's value MOVES to s2. s1 is now invalid.
 
-    // println!("{}", s1); // ERROR: value borrowed after move
+    // println!("{}", s1); // ERROR: borrow of moved value: `s1`
     println!("{}", s2);    // fine, s2 owns the value
 }
 ```
