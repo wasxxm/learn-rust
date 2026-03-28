@@ -1,0 +1,21 @@
+# Rust build artifacts
+target/
+**/*.rs.bk
+*.pdb
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Cargo lock for binaries (keep for libraries)
+# Cargo.lock
+
+# Temp files
+*.tmp
+*.bak
