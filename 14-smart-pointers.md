@@ -18,6 +18,12 @@ In technical terms, smart pointers are structs that act like references but also
 
 Coming from Python: every Python object is heap-allocated with reference counting behind the scenes. `a = [1, 2, 3]` allocates on the heap and tracks how many variables point to it. Rust makes you choose explicitly.
 
+### Why Smart Pointers Exist in Rust
+
+In Python and Java, every object lives on the heap with hidden reference counting or garbage collection. You never think about it but you always pay for it -- even for data that could live cheaply on the stack. In C, you manually manage heap memory with malloc/free, which is fast but error-prone.
+
+Rust's default is stack allocation, which is fast and automatically cleaned up. But sometimes you genuinely need heap allocation: recursive types, shared ownership, or large data. Smart pointers are Rust's way of giving you explicit, opt-in heap management with automatic cleanup. You only pay for what you use. Box, Rc, Arc, RefCell -- each solves a specific problem, and you pick the one that matches your situation. This is Rust's philosophy: make the costs visible and let the programmer choose.
+
 ## Box<T>: Put It on the Heap
 
 ### The Storage Unit Analogy

@@ -90,9 +90,9 @@ fn add_greeting(s: &mut String) {
 }
 
 fn main() {
-    let mut name = String::from("Waseem");  // must be mut
-    add_greeting(&mut name);                 // lend as mutable
-    println!("{}", name);                    // "Waseem, welcome!"
+    let mut name = String::from("Alice");  // must be mut
+    add_greeting(&mut name);               // lend as mutable
+    println!("{}", name);                  // "Waseem, welcome!"
 }
 ```
 

@@ -14,6 +14,10 @@
 
 **Coming from Python:** In Python, errors are exceptions. They fly up the call stack invisibly until something catches them. Forget a `try/except`? Runtime crash. In Rust, errors are just values -- specifically, they are enum variants. The compiler forces you to acknowledge them. This feels annoying at first. Then you realize you never again get a production crash from an unhandled exception.
 
+### Why No Exceptions?
+
+Most languages use exceptions (Python's try/except, Java's try/catch). The problem is exceptions are invisible in the type system. Looking at a Python function signature, you have no idea what it might throw. Rust took inspiration from functional languages (Haskell, OCaml) that treat errors as values. This means the type signature tells you exactly what can go wrong: `fn read_file(path: &str) -> Result<String, io::Error>`. You can see the error type right there. The compiler forces you to handle it. No more "I forgot to catch that exception" deployed to production at 3am.
+
 Rust splits errors into two categories:
 
 1. **Unrecoverable** -- something so wrong that continuing is dangerous. Use `panic!`.

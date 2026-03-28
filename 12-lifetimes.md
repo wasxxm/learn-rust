@@ -20,6 +20,12 @@ A reference is just a pointer to some data. If that data gets dropped while you 
 
 Think of it this way. **The compiler needs to know how long references are valid so it can prevent dangling references.** In Python, the garbage collector handles this. In Rust, YOU give the compiler hints.
 
+### Why Lifetimes Were Introduced
+
+Other languages with manual memory management (C, C++) have dangling pointer bugs -- references to memory that has been freed. These cause crashes, security vulnerabilities, and data corruption. They are the number one source of CVEs in C/C++ codebases. Garbage-collected languages avoid this by keeping objects alive as long as any reference exists, but at the cost of runtime overhead and unpredictable pauses.
+
+Lifetimes are Rust's way of preventing dangling references at compile time with zero runtime cost. The compiler checks that every reference is valid for as long as it is used. No garbage collector needed. No runtime checks. The cost is that sometimes you have to annotate your code to help the compiler understand the relationships. In practice, the elision rules (covered below) handle most cases automatically, and you only write lifetime annotations in more complex situations.
+
 ## The Library Loan Analogy
 
 A lifetime is like a library loan period. When you borrow a book (reference), the library needs to know you'll return it before the library closes (the data goes out of scope). The lifetime annotation is you writing the due date on the slip.

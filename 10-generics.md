@@ -37,6 +37,12 @@ fn largest_f64(list: &[f64]) -> &f64 {
 
 This is painful. Generics solve it.
 
+### Why Generics Exist
+
+Early languages forced a choice: either duplicate code for each type (fast but tedious) or use a catch-all type like `void*` in C or `Object` in Java (flexible but loses type safety and adds runtime overhead). Go did not have generics until version 1.18 in 2022, and the community felt the pain of writing the same function for every type or falling back to `interface{}` with runtime type assertions.
+
+Rust's generics give you both: write the code once AND get full type safety AND pay zero runtime cost. The compiler generates specialized code for each concrete type you use (monomorphization). You get the ergonomics of dynamic typing with the performance of static typing. This is what "zero-cost abstractions" means in practice.
+
 ---
 
 ## Generic Functions

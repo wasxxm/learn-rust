@@ -30,6 +30,12 @@ Macros write code that writes code. When you call `println!("hello {}", name)`, 
 
 A function takes values and returns values. A macro takes code and returns code.
 
+### Why Rust Has Macros
+
+C has preprocessor macros (#define) that do simple text substitution. They are powerful but dangerous -- no type checking, no hygiene, endless bugs from unexpected expansion. Most modern languages dropped macros entirely and lost the ability to do compile-time code generation.
+
+Rust brought macros back with safety. Declarative macros (macro_rules!) pattern-match on syntax tokens, not raw text. They are hygienic -- variables inside a macro do not leak into your code. Procedural macros can inspect and transform entire struct definitions. This enables patterns that are impossible with plain functions: `vec![]` accepting any number of arguments, `#[derive(Debug)]` auto-generating trait implementations, and `println!` doing compile-time format string checking. The key insight is that Rust macros run at compile time and produce type-checked code, giving you metaprogramming power without the footguns of C macros.
+
 ## Declarative Macros with macro_rules!
 
 These are the most common macros. They use pattern matching on Rust syntax. If you understood `match` expressions, this is the same idea but matching on code tokens instead of values.

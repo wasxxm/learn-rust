@@ -268,7 +268,7 @@ fn main() {
         .collect::<Vec<String>>()
         .join(", ");
 
-    println!("{}", result); // HELLO, WORLD, GREAT, RUST
+    println!("{}", result); // HELLO, WORLD, RUST, GREAT
 }
 ```
 
@@ -288,6 +288,10 @@ fn main() {
 ### Performance: Zero-Cost Abstractions
 
 Iterator chains compile to the same machine code as a hand-written loop. The compiler inlines everything. This is a core Rust promise: abstractions don't cost performance.
+
+### Why Closures and Iterators Are Central to Rust
+
+In many languages, closures and iterators are nice-to-haves. In Rust, they are fundamental to writing idiomatic code. Closures let you pass behavior around without the overhead of defining named functions for every small operation. Iterators replace error-prone manual indexing loops with composable, readable chains. The combination -- filter, map, fold with closures -- is borrowed from functional programming (Haskell, ML) and is the standard way to process data in Rust. Because Rust guarantees zero-cost abstractions through monomorphization, you never pay a performance penalty for using this style over raw loops.
 
 ### Implementing Iterator for Custom Types
 

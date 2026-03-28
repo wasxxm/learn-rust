@@ -99,8 +99,6 @@ fn main() {
 
 ```rust
 fn main() {
-    let s = String::from("namaste"); // Devanagari: नमस्ते
-
     // As bytes
     for b in "नमस्ते".bytes() {
         print!("{} ", b);

@@ -15,6 +15,12 @@
 
 Coming from Python: traits combine the roles of abstract base classes (`ABC`), protocols (`Protocol` from typing), and mixins. They define a set of methods a type must implement to satisfy a contract.
 
+### Why Traits Instead of Inheritance
+
+Most OOP languages use class inheritance. You make a base class Animal, then Dog extends Animal, then GuideDog extends Dog. This creates deep hierarchies that become brittle over time. Change the base class and every subclass might break. This is the "fragile base class" problem. Add multiple inheritance and you get the diamond problem (Python handles it with MRO, C++ with virtual inheritance -- both are messy).
+
+Rust chose traits because they give you composition over inheritance. Instead of asking "what IS this thing?" (a Dog is an Animal), you ask "what can this thing DO?" (this thing can Swim, can Bark, can Display). Types can implement as many traits as they want. There is no hierarchy. There is no diamond problem. This idea comes from Haskell's type classes and has proven to be more flexible and safer than inheritance for systems programming. Once you get used to traits, inheritance feels clunky.
+
 ---
 
 ## Defining and Implementing a Trait

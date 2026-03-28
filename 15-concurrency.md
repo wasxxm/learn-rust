@@ -16,6 +16,12 @@ Coming from Python, multithreading is messy. The GIL (Global Interpreter Lock) m
 
 In Rust, the ownership system prevents data races at compile time. If your code compiles, it does not have data races. Period.
 
+### Why This Matters
+
+Concurrency bugs are the hardest bugs to find. They happen intermittently, depend on timing, and are nearly impossible to reproduce reliably. In C/C++, data races cause undefined behavior -- your program might work fine in testing and corrupt data in production. In Python, the GIL papers over the problem by limiting parallelism. Java has synchronized blocks but forgetting one causes silent corruption.
+
+Rust's ownership model was not originally designed for concurrency, but it turned out to be a perfect fit. The rule "one mutable reference OR many immutable references" is exactly what prevents data races. The compiler enforces thread safety at compile time, not runtime. This is what "fearless concurrency" means -- you can write parallel code with confidence that if it compiles, it is free of data races. No other mainstream language offers this guarantee.
+
 ### The Kitchen Analogy
 
 In Python, multithreading is like multiple cooks in a kitchen with no rules. They bump into each other, grab the same knife, and things go wrong. The GIL is like a single-oven rule -- only one cook can bake at a time, which limits throughput.

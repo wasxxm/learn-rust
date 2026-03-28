@@ -64,6 +64,10 @@ fn main() {
 
 One type, four completely different shapes. You could NOT do this with a Python enum. In Python you would need a base class with subclasses, or messy dict/tuple hacking.
 
+### Why Rust Has Algebraic Data Types
+
+This idea comes from the ML family of languages (Haskell, OCaml, F#) where it has been battle-tested for decades. The key insight is that real-world data is often "one of several things, each carrying different info." A network response is either Success(data), Timeout, or Error(code, message). Modeling this with classes and inheritance is awkward. Modeling it with enums+data is natural. Rust brought this concept into systems programming, and combined with exhaustive match checking, it eliminates the "I forgot to handle that case" class of bugs. This is one of the features that developers say they miss most when going back to other languages.
+
 ### Adding Methods to Enums
 
 Enums get `impl` blocks too, just like structs.

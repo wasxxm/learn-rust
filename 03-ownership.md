@@ -24,6 +24,14 @@ Every program needs memory. The question is: who cleans it up?
 
 This is Rust's big innovation. The borrow checker is the compiler component that enforces these rules.
 
+### Why This Was Invented
+
+Before Rust, you had two camps: safe languages with garbage collectors (Python, Java, Go) and fast languages with manual memory (C, C++). Nobody had found a way to get both safety and performance without compromise.
+
+Mozilla started Rust around 2010 specifically to solve this. They needed a language for building Firefox components that was as fast as C++ but would not produce the constant stream of memory-related security bugs that plagued browsers. The ownership model was the breakthrough. It shipped with Rust 1.0 in 2015 and has since influenced languages like Swift (which uses a similar automatic reference counting model) and even newer C++ best practices.
+
+The practical benefit is massive. Entire categories of bugs -- use-after-free, double-free, data races, buffer overflows -- are impossible in safe Rust. Not rare. Impossible. The compiler catches them before your code runs. This is why companies like AWS, Google, Microsoft, and Cloudflare are adopting Rust for security-critical systems.
+
 ---
 
 ## Stack vs Heap
