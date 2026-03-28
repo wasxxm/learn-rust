@@ -22,6 +22,7 @@ Every lesson includes real-world analogies, Python comparisons, runnable code ex
 | [01](01-variables-and-types.md) | Variables and Types | let, mut, integers, floats, tuples, arrays, shadowing |
 | [02](02-functions-and-control-flow.md) | Functions and Control Flow | Expressions vs statements, if/else, loops, match |
 | [03](03-ownership.md) | Ownership | Stack vs heap, move semantics, Clone, Copy |
+| [03a](03a-memory-and-safety.md) | How Memory Really Works | Hardware memory, exploit anatomy, why GC isn't enough |
 | [04](04-borrowing-and-references.md) | Borrowing and References | References, the borrow checker, slices |
 
 ### Part 2: Structuring Code

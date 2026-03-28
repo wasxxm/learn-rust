@@ -32,6 +32,8 @@ Mozilla started Rust around 2010 specifically to solve this. They needed a langu
 
 The practical benefit is massive. Entire categories of bugs -- use-after-free, double-free, data races, buffer overflows -- are impossible in safe Rust. Not rare. Impossible. The compiler catches them before your code runs. This is why companies like AWS, Google, Microsoft, and Cloudflare are adopting Rust for security-critical systems.
 
+For a deep dive into how these memory bugs actually work at the hardware level, how attackers exploit them, and why garbage collectors are not a complete solution, see [Lesson 03a: How Memory Really Works](03a-memory-and-safety.md). It is optional but highly recommended -- understanding the fire makes the fireproofing rules click.
+
 ---
 
 ## Stack vs Heap
