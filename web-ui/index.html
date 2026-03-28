@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn Rust</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="content.css">
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/rust.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/toml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <!-- Mobile header -->
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <span class="mobile-title" id="mobile-title">Learn Rust</span>
+    <span class="progress-badge" id="progress-badge-mobile">0/24</span>
+  </header>
+
+  <!-- Sidebar overlay for mobile -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h1 class="logo">Learn Rust</h1>
+      <span class="progress-badge" id="progress-badge">0/24</span>
+    </div>
+
+    <!-- Search -->
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Search lessons..."
+        aria-label="Search lessons">
+      <div class="search-results" id="search-results"></div>
+    </div>
+
+    <!-- Lesson list -->
+    <div class="lesson-list" id="lesson-list"></div>
+
+    <!-- Keyboard hint -->
+    <div class="keyboard-hint">
+      <span>Navigate:</span>
+      <kbd>&larr;</kbd> <kbd>&rarr;</kbd>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="content" id="content">
+    <div class="content-inner" id="content-inner">
+      <div class="loading" id="loading">Loading lesson...</div>
+    </div>
+
+    <!-- Bottom navigation -->
+    <div class="bottom-nav" id="bottom-nav">
+      <button class="nav-btn" id="prev-btn" aria-label="Previous lesson">
+        &larr; Previous
+      </button>
+      <button class="mark-read-btn" id="mark-read-btn">Mark as read</button>
+      <button class="nav-btn" id="next-btn" aria-label="Next lesson">
+        Next &rarr;
+      </button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+/* ============================================================
+   Learn Rust -- Markdown Content Rendering Styles
+   Typography, code blocks, tables, and content elements
+   ============================================================ */
+
+/* --- Headings --- */
+.content-inner h1 {
+  font-size: 2em;
+  font-weight: 800;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+  border-left: 4px solid var(--accent);
+  padding-left: 16px;
+  color: #fff;
+}
+
+.content-inner h2 {
+  font-size: 1.5em;
+  font-weight: 700;
+  margin-top: 48px;
+  margin-bottom: 12px;
+  padding-left: 12px;
+  border-left: 3px solid var(--accent);
+  color: #f0f0f5;
+}
+
+.content-inner h3 {
+  font-size: 1.2em;
+  font-weight: 600;
+  margin-top: 32px;
+  margin-bottom: 8px;
+  color: #dddde5;
+}
+
+.content-inner h4 {
+  font-size: 1.05em;
+  font-weight: 600;
+  margin-top: 24px;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+}
+
+/* --- Paragraphs & Links --- */
+.content-inner p { margin-bottom: 16px; }
+
+.content-inner a {
+  color: var(--accent-light);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.content-inner a:hover { border-bottom-color: var(--accent-light); }
+
+/* --- Lists --- */
+.content-inner ul, .content-inner ol {
+  margin-bottom: 16px;
+  padding-left: 24px;
+}
+
+.content-inner li { margin-bottom: 6px; }
+
+.content-inner li > ul, .content-inner li > ol {
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+/* --- Blockquotes --- */
+.content-inner blockquote {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-dim);
+  padding: 12px 16px;
+  margin: 16px 0;
+  border-radius: 0 6px 6px 0;
+  color: var(--text-secondary);
+}
+
+.content-inner blockquote p:last-child { margin-bottom: 0; }
+
+/* --- Horizontal Rules --- */
+.content-inner hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 32px 0;
+}
+
+/* --- Tables --- */
+.content-inner table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 15px;
+}
+
+.content-inner th, .content-inner td {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.content-inner th {
+  background: var(--bg-secondary);
+  font-weight: 600;
+  color: #f0f0f5;
+}
+
+.content-inner td { background: var(--bg-code); }
+
+/* --- Inline Code --- */
+.content-inner code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--bg-code);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--accent-light);
+}
+
+/* --- Code Blocks --- */
+.content-inner pre {
+  position: relative;
+  margin: 16px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.content-inner pre code {
+  display: block;
+  padding: 18px 20px;
+  background: var(--bg-code);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: auto;
+  border-radius: 0;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-family: var(--font-body);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s, color 0.2s, background 0.2s;
+}
+
+.content-inner pre:hover .copy-btn { opacity: 1; }
+
+.copy-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-active);
+}
+
+.copy-btn.copied {
+  color: var(--success);
+  border-color: var(--success);
+}
+
+/* --- Emphasis --- */
+.content-inner strong { color: #fff; font-weight: 600; }
+.content-inner em { color: var(--text-secondary); }
+
+/* --- Responsive Content --- */
+@media (max-width: 768px) {
+  .content-inner h1 { font-size: 1.6em; }
+  .content-inner h2 { font-size: 1.3em; }
+  .content-inner pre code { font-size: 13px; }
+}
+
+/* --- Scrollbar for content --- */
+.content-inner::-webkit-scrollbar { width: 6px; }
+.content-inner::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
